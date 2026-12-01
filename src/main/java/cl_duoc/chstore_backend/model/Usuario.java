@@ -61,11 +61,4 @@ public class Usuario {
     /** Fecha en formato AAAA-MM-DD (opcional). */
     @Column(name = "fecha_nacimiento", length = 10)
     private String fechaNacimiento;
-
-    /**
-     * Identificador del refresh token vigente. Cambia al renovar o cerrar sesión,
-     * así un refresh token ya usado o de una sesión cerrada deja de servir.
-     */
-    @Column(name = "refresh_jti", length = 36)
-    private String refreshJti;
 }

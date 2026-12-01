@@ -3,6 +3,7 @@ package cl_duoc.chstore_backend.exception;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -18,6 +19,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import cl_duoc.chstore_backend.dto.ErrorDto;
+import cl_duoc.chstore_backend.service.AuthService;
 
 /**
  * Convierte las excepciones en respuestas JSON con el formato {exito, mensaje, campo}
@@ -31,6 +33,14 @@ public class ManejadorErrores {
     @ExceptionHandler(ErrorNegocio.class)
     public ResponseEntity<ErrorDto> negocio(ErrorNegocio e) {
         return ResponseEntity.status(e.getEstado()).body(ErrorDto.de(e.getMessage(), e.getCampo()));
+    }
+
+    /** 429 con el header Retry-After (segundos que faltan para poder reintentar). */
+    @ExceptionHandler(AuthService.LoginBloqueado.class)
+    public ResponseEntity<ErrorDto> loginBloqueado(AuthService.LoginBloqueado e) {
+        return ResponseEntity.status(e.getEstado())
+                .header(HttpHeaders.RETRY_AFTER, String.valueOf(e.getSegundos()))
+                .body(ErrorDto.de(e.getMessage(), null));
     }
 
     /** Falla de @Valid en el cuerpo: se informa el primer campo con error. */

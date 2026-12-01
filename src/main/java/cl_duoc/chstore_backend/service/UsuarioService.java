@@ -12,6 +12,7 @@ import cl_duoc.chstore_backend.exception.ErrorNegocio;
 import cl_duoc.chstore_backend.model.Rol;
 import cl_duoc.chstore_backend.model.Usuario;
 import cl_duoc.chstore_backend.repository.BoletaRepository;
+import cl_duoc.chstore_backend.repository.RefreshTokenRepository;
 import cl_duoc.chstore_backend.repository.UsuarioRepository;
 import cl_duoc.chstore_backend.security.UsuarioAutenticado;
 
@@ -31,11 +32,14 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarios;
     private final BoletaRepository boletas;
+    private final RefreshTokenRepository sesiones;
     private final PasswordEncoder encoder;
 
-    public UsuarioService(UsuarioRepository usuarios, BoletaRepository boletas, PasswordEncoder encoder) {
+    public UsuarioService(UsuarioRepository usuarios, BoletaRepository boletas, RefreshTokenRepository sesiones,
+            PasswordEncoder encoder) {
         this.usuarios = usuarios;
         this.boletas = boletas;
+        this.sesiones = sesiones;
         this.encoder = encoder;
     }
 
@@ -94,7 +98,7 @@ public class UsuarioService {
             if (cambios.tipoUsuario() != null) usuario.setRol(rol(cambios.tipoUsuario()));
             if (cambios.password() != null && !cambios.password().isEmpty()) {
                 usuario.setPasswordHash(encoder.encode(Validaciones.password(cambios.password())));
-                usuario.setRefreshJti(null); // cierra las sesiones abiertas con la clave anterior
+                sesiones.deleteByUsuario(usuario); // cierra las sesiones abiertas con la clave anterior
             }
         }
         return UsuarioDto.desde(usuario);
@@ -107,6 +111,7 @@ public class UsuarioService {
         }
         // Sus compras se conservan (quedan como compras sin cuenta asociada)
         boletas.findByUsuario(usuario).forEach(boleta -> boleta.setUsuario(null));
+        sesiones.deleteByUsuario(usuario);
         usuarios.delete(usuario);
     }
 
