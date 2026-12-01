@@ -15,6 +15,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -71,6 +72,13 @@ public class Producto {
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
+
+    /**
+     * Bloqueo optimista: si dos compras modifican el stock al mismo tiempo,
+     * la segunda falla (409) en vez de sobrescribir el valor de la primera.
+     */
+    @Version
+    private Long version;
 
     /** Precio unitario con la oferta aplicada (misma fórmula que el frontend). */
     public int precioFinal() {
