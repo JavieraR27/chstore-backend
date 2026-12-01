@@ -28,12 +28,8 @@
       "stockCritico": 3,
       "categoria": "Vestidos",
       "atributos": "Elegante / Noche",
-      "imagen": "https://froens.cl/cdn/shop/files/VESTIDOTROPICNEGRO_2.webp?v=1768960021&width=1067",
-      "galeria": [
-        "https://froens.cl/cdn/shop/files/VESTIDOTROPICNEGRO_4.webp?v=1762782558&width=1066",
-        "https://froens.cl/cdn/shop/files/VESTIDOTROPICNEGRO_3.webp?v=1762782558&width=1067",
-        "https://froens.cl/cdn/shop/files/vestidolargonegrofroens_11zon.webp?v=1762782550&width=800"
-      ]
+      "imagen": "/img/logo-chstore.png",
+      "galeria": []
     },
     {
       "codigo": "CON-002",
@@ -45,7 +41,7 @@
       "stockCritico": 2,
       "categoria": "Conjuntos",
       "atributos": "Casual / Oficina",
-      "imagen": "https://froens.cl/cdn/shop/files/blazer-alondra-mujer-beige-lifestyle-froens-1_d1653926-de0c-4259-9101-dafda13822c6.webp?v=1784055114&width=1282",
+      "imagen": "/img/logo-chstore.png",
       "galeria": []
     },
     {
