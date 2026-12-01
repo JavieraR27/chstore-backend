@@ -9,8 +9,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ErrorDto(
         @Schema(example = "false") boolean exito,
-        @Schema(example = "Ya existe una cuenta con este correo.") String mensaje,
-        @Schema(description = "Campo que causó el error, si aplica", example = "correo") String campo) {
+        @Schema(description = "Explicación del error para mostrar al usuario", example = "Descripción del error.") String mensaje,
+        @Schema(description = "Campo que causó el error; solo aparece en errores de validación o de datos duplicados",
+                nullable = true, example = "null") String campo) {
 
     public static ErrorDto de(String mensaje, String campo) {
         return new ErrorDto(false, mensaje, campo);
